@@ -161,3 +161,26 @@ class SourceVideoOrigin(str, enum.Enum):
 
     UPLOAD = "upload"
     CONTENT_REWARDS = "content_rewards"
+
+
+class VideoOrigin(str, enum.Enum):
+    """Which pipeline produced a Video row's asset.
+
+    Before EXT-1 this was implicit: `script_id` set meant the
+    AI-written-from-scratch pipeline, `clip_id` set meant the real-footage
+    montage pipeline, and "exactly one of the two" was enforced in the
+    service layer (see db/models/video.py's comment). EXTERNAL adds a third
+    case where *neither* FK is set: a finished asset rendered entirely
+    outside this system (auto-reel, Y1X0/Editor) and registered by public
+    URL.
+
+    Stored as an explicit column rather than derived from which FK is NULL,
+    deliberately: derivation would make "both FKs somehow NULL" — a bug —
+    indistinguishable from a legitimately external asset, and the row would
+    then be publishable. An explicit origin makes that case a NOT NULL
+    violation instead of a silent reclassification.
+    """
+
+    SCRIPT = "script"
+    CLIP = "clip"
+    EXTERNAL = "external"

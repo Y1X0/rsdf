@@ -24,7 +24,7 @@ from content_factory.agents.base import agent_run
 from content_factory.agents.clip_selection_agent import ClipSelectionAgent
 from content_factory.db.models.agent_run import AgentRun
 from content_factory.db.models.clip import Clip
-from content_factory.db.models.enums import ClipStatus, ProcessingStatus, VideoStatus
+from content_factory.db.models.enums import ClipStatus, ProcessingStatus, VideoOrigin, VideoStatus
 from content_factory.db.models.source_video import SourceVideo
 from content_factory.db.models.video import Video
 from content_factory.diarization.base import SpeakerDiarizationProvider, SpeakerTurn
@@ -269,7 +269,7 @@ def render_clip(
     backup_provider = media_backup_provider or NullMediaBackupProvider()
     log = logger.bind(clip_id=clip.id, source_video_id=source_video.id)
 
-    video = Video(clip_id=clip.id, status=VideoStatus.PENDING_RENDER)
+    video = Video(clip_id=clip.id, origin=VideoOrigin.CLIP, status=VideoStatus.PENDING_RENDER)
     db.add(video)
     db.flush()
     video.render_status = ProcessingStatus.IN_PROGRESS

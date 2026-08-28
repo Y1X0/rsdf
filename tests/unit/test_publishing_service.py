@@ -16,6 +16,7 @@ from content_factory.db.models.enums import (
     AccountStatus,
     ProcessingStatus,
     PublicationStatus,
+    VideoOrigin,
 )
 from content_factory.db.models.video import Video
 from content_factory.publishing.base import PublishingProvider, PublishRequest, PublishResult
@@ -54,7 +55,13 @@ def _make_video(db_session, *, asset_url: str = "https://cdn.test.example/video.
     )
     db_session.add(script)
     db_session.flush()
-    video = Video(script_id=script.id, asset_url=asset_url, contains_ai_voice=True, contains_ai_visual=True)
+    video = Video(
+        script_id=script.id,
+        origin=VideoOrigin.SCRIPT,
+        asset_url=asset_url,
+        contains_ai_voice=True,
+        contains_ai_visual=True,
+    )
     db_session.add(video)
     db_session.flush()
     return video

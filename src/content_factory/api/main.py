@@ -20,6 +20,7 @@ from content_factory.api.routers import (
     niches,
     publications,
     review,
+    videos,
 )
 from content_factory.config import get_settings
 from content_factory.db.base import engine
@@ -82,6 +83,7 @@ def create_app() -> FastAPI:
     app.include_router(publications.router)
     app.include_router(experimentation.router)
     app.include_router(clips.router)
+    app.include_router(videos.router)
 
     # Deliberately unauthenticated: this is what lets an external platform
     # (Instagram/TikTok/YouTube) actually fetch a rendered clip to publish

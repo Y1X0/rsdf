@@ -2,7 +2,7 @@ from uuid import uuid4
 
 from content_factory.db.models.campaign import Campaign
 from content_factory.db.models.content import ContentIdea, Script
-from content_factory.db.models.enums import ProcessingStatus, ReviewDecisionType, VideoStatus
+from content_factory.db.models.enums import ProcessingStatus, ReviewDecisionType, VideoOrigin, VideoStatus
 from content_factory.db.models.niche import Niche
 from content_factory.db.models.video import Video
 from content_factory.services import review_service
@@ -26,7 +26,7 @@ def _make_video(db_session, niche_id: int | None = None) -> Video:
     )
     db_session.add(script)
     db_session.flush()
-    video = Video(script_id=script.id, status=VideoStatus.PENDING_REVIEW)
+    video = Video(script_id=script.id, origin=VideoOrigin.SCRIPT, status=VideoStatus.PENDING_REVIEW)
     db_session.add(video)
     db_session.flush()
     return video

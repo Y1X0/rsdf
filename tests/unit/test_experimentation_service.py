@@ -14,6 +14,7 @@ from content_factory.db.models.enums import (
     ExperimentStatus,
     ProcessingStatus,
     PublicationStatus,
+    VideoOrigin,
 )
 from content_factory.db.models.niche import Niche
 from content_factory.db.models.publication import Publication
@@ -42,7 +43,7 @@ def _make_video_with_score(db, *, niche: Niche, hook_text: str, score: float, du
     )
     db.add(script)
     db.flush()
-    video = Video(script_id=script.id, duration_s=duration_s)
+    video = Video(script_id=script.id, origin=VideoOrigin.SCRIPT, duration_s=duration_s)
     db.add(video)
     db.flush()
     snapshot = MetricsSnapshot(video_id=video.id, captured_at=datetime.now(UTC), views=1000)

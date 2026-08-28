@@ -5,7 +5,7 @@ from content_factory.db.models.agent_run import AgentRun
 from content_factory.db.models.campaign import Campaign
 from content_factory.db.models.clip import Clip
 from content_factory.db.models.content import ContentIdea, Script
-from content_factory.db.models.enums import ClipStatus, ProcessingStatus
+from content_factory.db.models.enums import ClipStatus, ProcessingStatus, VideoOrigin
 from content_factory.db.models.niche import Niche
 from content_factory.db.models.source_video import SourceVideo
 from content_factory.db.models.video import Video
@@ -27,7 +27,7 @@ def _make_video_with_clip(db_session, hook_text="a clip hook") -> tuple[Video, C
     )
     db_session.add(clip)
     db_session.flush()
-    video = Video(clip_id=clip.id)
+    video = Video(clip_id=clip.id, origin=VideoOrigin.CLIP)
     db_session.add(video)
     db_session.flush()
     return video, clip
@@ -49,7 +49,7 @@ def _make_video_with_script(db_session, hook_text="a hook") -> tuple[Video, Scri
     )
     db_session.add(script)
     db_session.flush()
-    video = Video(script_id=script.id)
+    video = Video(script_id=script.id, origin=VideoOrigin.SCRIPT)
     db_session.add(video)
     db_session.flush()
     return video, script
