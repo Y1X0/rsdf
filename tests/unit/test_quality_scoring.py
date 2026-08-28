@@ -1,7 +1,7 @@
 from content_factory.config import Settings
 from content_factory.db.models.campaign import Campaign
 from content_factory.db.models.content import ContentIdea, Script
-from content_factory.db.models.enums import ProcessingStatus
+from content_factory.db.models.enums import ProcessingStatus, VideoOrigin
 from content_factory.db.models.niche import Niche
 from content_factory.db.models.quality import QualityScore
 from content_factory.services import quality_scoring
@@ -71,7 +71,7 @@ def test_score_video_persists_quality_score_row(db_session):
     from content_factory.db.models.video import Video
 
     script, campaign = _make_script(db_session, full_text="a totally original video script")
-    video = Video(script_id=script.id)
+    video = Video(script_id=script.id, origin=VideoOrigin.SCRIPT)
     db_session.add(video)
     db_session.flush()
 

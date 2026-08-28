@@ -24,7 +24,7 @@ from content_factory.auth.dependencies import require_auth, require_operator
 from content_factory.config import get_settings
 from content_factory.db.models.campaign import Campaign
 from content_factory.db.models.content import ContentIdea, ResearchBrief, Script
-from content_factory.db.models.enums import ReviewDecisionType, VideoStatus
+from content_factory.db.models.enums import ReviewDecisionType, VideoOrigin, VideoStatus
 from content_factory.db.models.video import Video
 from content_factory.llm.base import LLMClient
 from content_factory.logging_config import get_logger
@@ -431,7 +431,7 @@ def _render_script_to_video(
         return db.get(Video, video_id)
 
     def _work() -> Video:
-        video = Video(script_id=script.id, status=VideoStatus.PENDING_RENDER)
+        video = Video(script_id=script.id, origin=VideoOrigin.SCRIPT, status=VideoStatus.PENDING_RENDER)
         db.add(video)
         db.flush()
 

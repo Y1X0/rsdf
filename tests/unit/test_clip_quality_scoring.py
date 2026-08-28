@@ -1,6 +1,6 @@
 from content_factory.db.models.clip import Clip
 from content_factory.db.models.clip_quality import ClipQualityScore
-from content_factory.db.models.enums import ClipStatus, SourceVideoOrigin
+from content_factory.db.models.enums import ClipStatus, SourceVideoOrigin, VideoOrigin
 from content_factory.db.models.source_video import SourceVideo
 from content_factory.db.models.video import Video
 from content_factory.services import clip_quality_scoring
@@ -58,7 +58,7 @@ def _make_clip_and_video(db_session, *, hook_strength_score=80.0) -> tuple[Clip,
     )
     db_session.add(clip)
     db_session.flush()
-    video = Video(clip_id=clip.id)
+    video = Video(clip_id=clip.id, origin=VideoOrigin.CLIP)
     db_session.add(video)
     db_session.flush()
     return clip, video
